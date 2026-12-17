@@ -1,0 +1,270 @@
+{% extends "base.html" %}
+
+{% block title %}Identifikasi Tanaman - PLANTCARE AI{% endblock %}
+
+{% block content %}
+<section class="py-4 py-md-5 section-soft border-bottom">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <!-- Header Halaman -->
+        <div class="text-center mb-4">
+          <span class="hero-pill mb-2">
+            <i class="bi bi-camera"></i> Identifikasi Foto Tanaman
+          </span>
+          <h1 class="fw-bold h2 mt-2">Unggah Foto Daun Tanaman Anda</h1>
+          <p class="text-secondary mb-0">
+            Pilih foto dari galeri atau kamera HP, lalu tekan tombol <strong>Cek Jenis Tanaman</strong>.
+          </p>
+        </div>
+
+        <!-- Pesan Error Validasi -->
+        {% if error_msg %}
+        <div class="alert alert-danger d-flex align-items-center gap-2 shadow-sm" role="alert">
+          <i class="bi bi-exclamation-triangle-fill fs-5"></i>
+          <div>{{ error_msg }}</div>
+        </div>
+        {% endif %}
+
+        <!-- Form Upload -->
+        <div class="card border-0 shadow-sm rounded-4 mb-4">
+          <div class="card-body p-4 p-md-5">
+            <form method="POST" action="{{ url_for('identifikasi') }}" enctype="multipart/form-data">
+              <div class="row g-4 align-items-stretch">
+                <div class="col-md-7 d-flex flex-column justify-content-between">
+                  <div>
+                    <label for="foto_tanaman" class="form-label fw-bold fs-5 text-success mb-1">
+                      Pilih Foto Tanaman
+                    </label>
+                    <p class="text-secondary small mb-3">
+                      Format yang didukung: <strong>JPG, JPEG, PNG, atau WEBP</strong> (maksimal 10 MB).
+                    </p>
+
+                    <input
+                      class="form-control form-control-lg"
+                      type="file"
+                      id="foto_tanaman"
+                      name="foto_tanaman"
+                      accept="image/png, image/jpeg, image/jpg, image/webp"
+                      required
+                    />
+                  </div>
+
+                  <div class="mt-4">
+                    <button type="submit" class="btn btn-plantcare btn-lg w-100 py-3">
+                      <i class="bi bi-search me-2"></i>Cek Jenis Tanaman Sekarang
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Preview Gambar -->
+                <div class="col-md-5 d-flex">
+                  <div class="preview-box rounded-4 p-3 w-100 d-flex flex-column align-items-center justify-content-center text-center">
+                    <img
+                      id="previewImage"
+                      src="{% if hasil %}{{ url_for('static', filename='uploads/' + hasil.filename) }}{% endif %}"
+                      alt="Pratinjau foto tanaman"
+                      class="img-fluid rounded-3 {% if not hasil %}d-none{% endif %}"
+                      style="max-height: 220px; object-fit: contain;"
+                    />
+                    <div id="previewPlaceholder" class="{% if hasil %}d-none{% endif %} text-secondary px-2 py-3">
+                      <i class="bi bi-image fs-1 text-success opacity-50"></i>
+                      <p class="small mb-0 mt-2">Pratinjau foto Anda akan muncul di sini sebelum diperiksa.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Hasil Identifikasi -->
+        {% if hasil %}
+        <div id="hasil-prediksi" class="card border-0 shadow rounded-4 overflow-hidden">
+          <div class="card-header bg-success text-white py-3 px-4 d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <h2 class="h5 fw-bold mb-0">
+              <i class="bi bi-clipboard2-check me-2"></i>Hasil Identifikasi Tanaman
+            </h2>
+            <span class="badge bg-white text-success fs-6">
+              Keyakinan: {{ "%.1f"|format(hasil.confidence) }}%
+            </span>
+          </div>
+
+          <div class="card-body p-4 p-md-5">
+            <!-- Peringatan Jika Kurang Meyakinkan atau Tidak Dikenali -->
+            {% if hasil.kurang_meyakinkan %}
+            <div class="alert alert-warning border-warning d-flex gap-3 align-items-start rounded-3 mb-4" role="alert">
+              <i class="bi bi-exclamation-circle-fill fs-3 text-warning-emphasis mt-1"></i>
+              <div>
+                <h3 class="h6 fw-bold mb-1">Hasil Prediksi Kurang Meyakinkan ({{ "%.1f"|format(hasil.confidence) }}%)</h3>
+                <p class="small mb-0">
+                  {% if hasil.tanaman.kode == 'tidak_dikenali' %}
+                    Model belum mengenali tanaman pada foto ini sebagai Aglaonema, Daun Bahagia, Lidah Mertua, atau Sirih Gading.
+                  {% else %}
+                    Tingkat keyakinan model berada di bawah ambang batas aman ({{ hasil.threshold }}%), sehingga hasil bisa kurang tepat.
+                  {% endif %}
+                  Coba foto ulang daun dari jarak lebih dekat dengan cahaya terang dan latar belakang yang lebih rapi, atau perhatikan kemiripan corak daun secara manual.
+                </p>
+              </div>
+            </div>
+            {% endif %}
+
+            <!-- Ringkasan Nama Tanaman & Confidence -->
+            <div class="row g-4 align-items-center mb-4 pb-4 border-bottom">
+              <div class="col-md-4 text-center">
+                <img
+                  src="{{ url_for('static', filename='uploads/' + hasil.filename) }}"
+                  alt="{{ hasil.tanaman.nama }}"
+                  class="img-fluid rounded-4 border shadow-sm"
+                  style="max-height: 240px; object-fit: cover;"
+                />
+              </div>
+              <div class="col-md-8">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                  <div class="plant-icon {% if hasil.tanaman.kode == 'tidak_dikenali' %}plant-icon-unknown{% endif %}">
+                    <i class="bi {{ hasil.tanaman.ikon }}"></i>
+                  </div>
+                  <div>
+                    <h3 class="fw-bold mb-0">{{ hasil.tanaman.nama }}</h3>
+                    <div class="text-secondary small">
+                      <em>{{ hasil.tanaman.nama_ilmiah }}</em> &bull; {{ hasil.tanaman.nama_lain }}
+                    </div>
+                  </div>
+                </div>
+
+                <p class="text-secondary mt-2 mb-3">{{ hasil.tanaman.ringkasan }}</p>
+
+                <!-- Progress Bar Confidence -->
+                <div class="mb-3">
+                  <div class="d-flex justify-content-between small fw-semibold mb-1">
+                    <span>Tingkat Keyakinan Model (Confidence)</span>
+                    <span class="{% if hasil.kurang_meyakinkan %}text-warning-emphasis{% else %}text-success{% endif %}">
+                      {{ "%.2f"|format(hasil.confidence) }}%
+                    </span>
+                  </div>
+                  <div class="progress" style="height: 12px;">
+                    <div
+                      class="progress-bar {% if hasil.kurang_meyakinkan %}bg-warning{% else %}bg-success{% endif %}"
+                      role="progressbar"
+                      style="width: {{ hasil.confidence }}%;"
+                      aria-valuenow="{{ hasil.confidence }}"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                    ></div>
+                  </div>
+                </div>
+
+                <!-- Rincian Probabilitas 5 Kelas (Collapsible agar tetap sederhana) -->
+                <details class="small text-secondary">
+                  <summary class="fw-semibold text-success" style="cursor: pointer;">
+                    Lihat perbandingan skor untuk semua 5 kelas
+                  </summary>
+                  <div class="mt-2 p-3 bg-light rounded-3">
+                    {% for item in hasil.semua_probabilitas %}
+                    <div class="d-flex justify-content-between mb-1">
+                      <span>{{ item.nama }}</span>
+                      <span class="fw-semibold">{{ "%.2f"|format(item.skor) }}%</span>
+                    </div>
+                    {% endfor %}
+                  </div>
+                </details>
+              </div>
+            </div>
+
+            <!-- Panduan Perawatan Tanaman -->
+            <h3 class="h5 fw-bold text-success mb-3">
+              <i class="bi bi-heart-pulse me-2"></i>Panduan Perawatan Praktis
+            </h3>
+            <div class="row g-3 mb-4">
+              <div class="col-md-4">
+                <div class="care-card p-3 rounded-3 h-100">
+                  <div class="fw-bold text-success mb-2">
+                    <i class="bi bi-sun me-1"></i> Kebutuhan Cahaya
+                  </div>
+                  <p class="small text-secondary mb-0">{{ hasil.tanaman.perawatan.cahaya }}</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="care-card p-3 rounded-3 h-100">
+                  <div class="fw-bold text-success mb-2">
+                    <i class="bi bi-droplet me-1"></i> Cara Penyiraman
+                  </div>
+                  <p class="small text-secondary mb-0">{{ hasil.tanaman.perawatan.penyiraman }}</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="care-card p-3 rounded-3 h-100">
+                  <div class="fw-bold text-success mb-2">
+                    <i class="bi bi-flower3 me-1"></i> Media Tanam
+                  </div>
+                  <p class="small text-secondary mb-0">{{ hasil.tanaman.perawatan.media_tanam }}</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Peringatan Keamanan Manusia & Hewan -->
+            <div class="alert alert-{{ hasil.tanaman.keamanan.tingkat }} rounded-4 p-4 mb-4" role="alert">
+              <h3 class="h6 fw-bold mb-2">
+                <i class="bi bi-shield-exclamation me-2"></i>{{ hasil.tanaman.keamanan.judul }}
+              </h3>
+              <div class="row g-3 small">
+                <div class="col-md-6">
+                  <strong>Untuk Manusia &amp; Anak-anak:</strong>
+                  <p class="mb-0 mt-1">{{ hasil.tanaman.keamanan.manusia }}</p>
+                </div>
+                <div class="col-md-6">
+                  <strong>Untuk Hewan Peliharaan (Kucing/Anjing):</strong>
+                  <p class="mb-0 mt-1">{{ hasil.tanaman.keamanan.hewan }}</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Referensi Jurnal Ilmiah -->
+            {% if hasil.referensi_list %}
+            <div class="border-top pt-3">
+              <h3 class="h6 fw-bold text-success mb-2">
+                <i class="bi bi-journal-bookmark me-2"></i>Referensi Jurnal Ilmiah Terkait
+              </h3>
+              <ul class="list-unstyled small mb-0">
+                {% for ref in hasil.referensi_list %}
+                <li class="mb-2">
+                  <strong>{{ ref.penulis }}.</strong> <em>{{ ref.judul }}</em>. {{ ref.jurnal }}.
+                  <a href="{{ ref.url }}" target="_blank" rel="noopener noreferrer" class="text-success fw-semibold ms-1">
+                    Buka Sumber <i class="bi bi-box-arrow-up-right"></i>
+                  </a>
+                </li>
+                {% endfor %}
+              </ul>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Pratinjau foto otomatis saat pengguna memilih file
+  const inputFoto = document.getElementById("foto_tanaman");
+  const previewImg = document.getElementById("previewImage");
+  const placeholder = document.getElementById("previewPlaceholder");
+
+  if (inputFoto) {
+    inputFoto.addEventListener("change", function (event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          previewImg.src = e.target.result;
+          previewImg.classList.remove("d-none");
+          placeholder.classList.add("d-none");
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+  }
+</script>
+{% endblock %}
+

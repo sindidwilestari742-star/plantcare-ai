@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}{{ tanaman.nama }} - Panduan Perawatan | PLANTCARE AI{% endblock %}
+
+{% block content %}
+<section class="py-4 py-md-5 section-soft">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-9">
+        <div class="mb-3">
+          <a href="{{ url_for('index') }}#kelas-tanaman" class="btn btn-sm btn-outline-plantcare">
+            <i class="bi bi-arrow-left me-1"></i> Kembali ke Beranda
+          </a>
+        </div>
+
+        <div class="card border-0 shadow rounded-4 overflow-hidden">
+          <div class="card-header bg-success text-white py-3 px-4 d-flex align-items-center gap-3">
+            <div class="plant-icon bg-white text-success">
+              <i class="bi {{ tanaman.ikon }}"></i>
+            </div>
+            <div>
+              <h1 class="h4 fw-bold mb-0">{{ tanaman.nama }}</h1>
+              <small class="opacity-90"><em>{{ tanaman.nama_ilmiah }}</em> &bull; {{ tanaman.nama_lain }}</small>
+            </div>
+          </div>
+
+          <div class="card-body p-4 p-md-5">
+            <p class="text-secondary mb-4">{{ tanaman.ringkasan }}</p>
+
+            <h2 class="h5 fw-bold text-success mb-3">
+              <i class="bi bi-heart-pulse me-2"></i>Panduan Perawatan Praktis
+            </h2>
+            <div class="row g-3 mb-4">
+              <div class="col-md-4">
+                <div class="care-card p-3 rounded-3 h-100">
+                  <div class="fw-bold text-success mb-2">
+                    <i class="bi bi-sun me-1"></i> Kebutuhan Cahaya
+                  </div>
+                  <p class="small text-secondary mb-0">{{ tanaman.perawatan.cahaya }}</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="care-card p-3 rounded-3 h-100">
+                  <div class="fw-bold text-success mb-2">
+                    <i class="bi bi-droplet me-1"></i> Cara Penyiraman
+                  </div>
+                  <p class="small text-secondary mb-0">{{ tanaman.perawatan.penyiraman }}</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="care-card p-3 rounded-3 h-100">
+                  <div class="fw-bold text-success mb-2">
+                    <i class="bi bi-flower3 me-1"></i> Media Tanam
+                  </div>
+                  <p class="small text-secondary mb-0">{{ tanaman.perawatan.media_tanam }}</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="alert alert-{{ tanaman.keamanan.tingkat }} rounded-4 p-4 mb-4" role="alert">
+              <h2 class="h6 fw-bold mb-2">
+                <i class="bi bi-shield-exclamation me-2"></i>{{ tanaman.keamanan.judul }}
+              </h2>
+              <div class="row g-3 small">
+                <div class="col-md-6">
+                  <strong>Untuk Manusia &amp; Anak-anak:</strong>
+                  <p class="mb-0 mt-1">{{ tanaman.keamanan.manusia }}</p>
+                </div>
+                <div class="col-md-6">
+                  <strong>Untuk Hewan Peliharaan (Kucing/Anjing):</strong>
+                  <p class="mb-0 mt-1">{{ tanaman.keamanan.hewan }}</p>
+                </div>
+              </div>
+            </div>
+
+            {% if referensi_list %}
+            <div class="border-top pt-3 mb-4">
+              <h2 class="h6 fw-bold text-success mb-2">
+                <i class="bi bi-journal-bookmark me-2"></i>Referensi Jurnal Ilmiah
+              </h2>
+              <ul class="list-unstyled small mb-0">
+                {% for ref in referensi_list %}
+                <li class="mb-2">
+                  <strong>{{ ref.penulis }}.</strong> <em>{{ ref.judul }}</em>. {{ ref.jurnal }}.
+                  <a href="{{ ref.url }}" target="_blank" rel="noopener noreferrer" class="text-success fw-semibold ms-1">
+                    Buka Sumber <i class="bi bi-box-arrow-up-right"></i>
+                  </a>
+                </li>
+                {% endfor %}
+              </ul>
+            </div>
+            {% endif %}
+
+            <div class="text-center pt-2">
+              <a href="{{ url_for('identifikasi') }}" class="btn btn-plantcare px-4">
+                <i class="bi bi-camera me-2"></i>Coba Identifikasi Foto Tanaman
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+

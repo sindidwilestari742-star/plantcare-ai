@@ -1,0 +1,172 @@
+/* Tema Hijau & Putih untuk PLANTCARE AI */
+
+:root {
+  --pc-green-dark: #14532d;
+  --pc-green-primary: #16a34a;
+  --pc-green-soft: #dcfce7;
+  --pc-green-tint: #f0fdf4;
+  --pc-text-dark: #1f2937;
+  --pc-text-muted: #6b7280;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--pc-text-dark);
+  background-color: #ffffff;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Navbar */
+.navbar-plantcare {
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.brand-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background-color: var(--pc-green-primary);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+}
+
+.nav-link {
+  color: var(--pc-text-dark);
+  font-weight: 500;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--pc-green-primary);
+}
+
+/* Tombol Hijau Kustom */
+.btn-plantcare {
+  background-color: var(--pc-green-primary);
+  border-color: var(--pc-green-primary);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.btn-plantcare:hover,
+.btn-plantcare:focus {
+  background-color: var(--pc-green-dark);
+  border-color: var(--pc-green-dark);
+  color: #ffffff;
+}
+
+.btn-outline-plantcare {
+  border-color: var(--pc-green-primary);
+  color: var(--pc-green-primary);
+  font-weight: 600;
+}
+
+.btn-outline-plantcare:hover {
+  background-color: var(--pc-green-tint);
+  border-color: var(--pc-green-dark);
+  color: var(--pc-green-dark);
+}
+
+/* Hero Section */
+.hero-section {
+  background: linear-gradient(135deg, #ffffff 0%, var(--pc-green-tint) 100%);
+  padding: 4rem 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background-color: var(--pc-green-soft);
+  color: var(--pc-green-dark);
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+}
+
+.hero-card {
+  background-color: #ffffff;
+  border: 1px solid #dcfce7;
+  border-radius: 1.25rem;
+  box-shadow: 0 14px 35px rgba(20, 83, 45, 0.08);
+}
+
+/* Section Umum */
+.section-soft {
+  background-color: var(--pc-green-tint);
+}
+
+/* Kartu Kelas Tanaman */
+.plant-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 1rem;
+  background-color: #ffffff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.plant-card:hover {
+  transform: translateY(-4px);
+  border-color: #86efac;
+  box-shadow: 0 10px 24px rgba(22, 163, 74, 0.1);
+}
+
+.plant-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background-color: var(--pc-green-soft);
+  color: var(--pc-green-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.plant-icon-unknown {
+  background-color: #f3f4f6;
+  color: #4b5563;
+}
+
+/* Langkah Cara Kerja */
+.step-number {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--pc-green-primary);
+  color: #ffffff;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Halaman Identifikasi */
+.preview-box {
+  min-height: 220px;
+  background-color: #f9fafb;
+  border: 2px dashed #86efac;
+}
+
+.care-card {
+  background-color: var(--pc-green-tint);
+  border: 1px solid #dcfce7;
+}
+
+/* Footer */
+.footer-plantcare {
+  background-color: var(--pc-green-dark);
+  color: #ecfdf5;
+}

@@ -1,0 +1,199 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<section id="beranda" class="hero-section">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-7">
+        <div class="hero-pill mb-3">
+          <i class="bi bi-cpu"></i>
+          <span>Berbasis Kecerdasan Buatan (CNN)</span>
+        </div>
+
+        <h1 class="display-5 fw-bold mb-3">
+          Kenali Tanaman Hias &amp; Cara Merawatnya dengan
+          <span class="text-success">PLANTCARE AI</span>
+        </h1>
+
+        <p class="lead text-secondary mb-4">
+          Cukup unggah foto daun tanaman hias Anda, sistem akan mengenali jenisnya sekaligus
+          memberikan panduan cahaya, penyiraman, media tanam, serta peringatan keamanan bagi keluarga dan hewan peliharaan.
+        </p>
+
+        <div class="d-flex flex-wrap gap-2">
+          <a href="{{ url_for('identifikasi') }}" class="btn btn-plantcare btn-lg px-4">
+            <i class="bi bi-camera me-2"></i>Mulai Identifikasi Foto
+          </a>
+          <a href="#kelas-tanaman" class="btn btn-outline-plantcare btn-lg px-4">
+            Lihat Panduan 5 Tanaman
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="hero-card p-4">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <span class="fw-bold text-success">
+              <i class="bi bi-check2-circle me-1"></i> Informasi Aplikasi
+            </span>
+            <span class="badge text-bg-success-subtle text-success-emphasis border border-success-subtle">
+              Siap Digunakan
+            </span>
+          </div>
+
+          <ul class="list-group list-group-flush mb-3">
+            <li class="list-group-item px-0 d-flex justify-content-between">
+              <span class="text-secondary">Arsitektur Aktif</span>
+              <span class="fw-semibold">CNN MobileNetV2</span>
+            </li>
+            <li class="list-group-item px-0 d-flex justify-content-between">
+              <span class="text-secondary">Akurasi Uji (380 foto)</span>
+              <span class="fw-semibold">82,63%</span>
+            </li>
+            <li class="list-group-item px-0 d-flex justify-content-between">
+              <span class="text-secondary">Ukuran Input Gambar</span>
+              <span class="fw-semibold">224 &times; 224 piksel</span>
+            </li>
+            <li class="list-group-item px-0 d-flex justify-content-between">
+              <span class="text-secondary">Cakupan Kelas</span>
+              <span class="fw-semibold">5 Kelas Tanaman</span>
+            </li>
+          </ul>
+
+          <div class="p-3 rounded-3 bg-success-subtle text-success-emphasis small">
+            <i class="bi bi-shield-check me-1"></i>
+            Dilengkapi panduan perawatan praktis, peringatan keamanan keluarga/hewan, dan referensi jurnal ilmiah.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 5 Kelas Tanaman -->
+<section id="kelas-tanaman" class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="text-success fw-semibold text-uppercase small">Panduan &amp; Cakupan Klasifikasi</span>
+      <h2 class="fw-bold mt-1">5 Kelas yang Dikenali PLANTCARE AI</h2>
+      <p class="text-secondary mx-auto" style="max-width: 640px;">
+        Klik salah satu tanaman di bawah ini untuk membaca panduan cahaya, penyiraman, media tanam,
+        serta catatan keamanannya tanpa perlu mengunggah foto terlebih dahulu.
+      </p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+      {% for tanaman in daftar_tanaman %}
+      <div class="col-12 col-sm-6 col-lg-4">
+        <div class="card plant-card h-100 p-3">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="plant-icon {% if tanaman.kode == 'tidak_dikenali' %}plant-icon-unknown{% endif %}">
+                <i class="bi {{ tanaman.ikon }}"></i>
+              </div>
+              <div>
+                <h5 class="card-title fw-bold mb-0">{{ tanaman.nama }}</h5>
+                <small class="text-secondary">{{ tanaman.nama_lain }}</small>
+              </div>
+            </div>
+            <p class="card-text text-secondary small mb-3 flex-grow-1">
+              {{ tanaman.ringkasan }}
+            </p>
+            <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+              <span class="badge rounded-pill text-bg-light border text-secondary">
+                {{ tanaman.kode }}
+              </span>
+              <a
+                href="{{ url_for('detail_tanaman', kode=tanaman.kode) }}"
+                class="btn btn-sm btn-outline-plantcare"
+              >
+                Baca Panduan <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Section Cara Kerja -->
+<section id="cara-kerja" class="section-soft py-5 border-top border-bottom">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="text-success fw-semibold text-uppercase small">Langkah Mudah</span>
+      <h2 class="fw-bold mt-1">Cara Menggunakan PLANTCARE AI</h2>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="bg-white p-4 rounded-4 border h-100">
+          <div class="step-number mb-3">1</div>
+          <h5 class="fw-bold">Unggah Foto Daun</h5>
+          <p class="text-secondary small mb-0">
+            Pilih foto tanaman dari HP atau komputer di menu <strong>Mulai Identifikasi</strong>. Pastikan cahaya cukup dan gambar tidak buram.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="bg-white p-4 rounded-4 border h-100">
+          <div class="step-number mb-3">2</div>
+          <h5 class="fw-bold">Deteksi Otomatis CNN</h5>
+          <p class="text-secondary small mb-0">
+            Model membaca ciri visual daun dan menghitung tingkat keyakinan. Jika ragu atau tidak cocok, sistem memberi peringatan jelas.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="bg-white p-4 rounded-4 border h-100">
+          <div class="step-number mb-3">3</div>
+          <h5 class="fw-bold">Baca Panduan &amp; Keamanan</h5>
+          <p class="text-secondary small mb-0">
+            Dapatkan saran pencahayaan, jadwal siram, media tanam, serta peringatan keamanan untuk anak-anak dan hewan peliharaan.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section Referensi Jurnal Ilmiah -->
+<section id="referensi" class="py-5">
+  <div class="container">
+    <div class="text-center mb-4">
+      <span class="text-success fw-semibold text-uppercase small">Sumber Pengetahuan Perawatan</span>
+      <h2 class="fw-bold mt-1">Referensi Jurnal Ilmiah</h2>
+      <p class="text-secondary mx-auto" style="max-width: 640px;">
+        Panduan pencahayaan, frekuensi penyiraman, dan media tanam pada aplikasi ini disusun merujuk pada publikasi ilmiah berikut.
+      </p>
+    </div>
+
+    <div class="row g-3">
+      {% for key, ref in daftar_referensi.items() %}
+      <div class="col-md-6">
+        <div class="card h-100 border rounded-4 p-3">
+          <div class="card-body">
+            <h6 class="fw-bold text-success mb-1">{{ ref.penulis }}</h6>
+            <p class="small fw-semibold mb-1">{{ ref.judul }}</p>
+            <p class="small text-secondary mb-2">{{ ref.jurnal }}</p>
+            <p class="small text-secondary mb-3">{{ ref.catatan }}</p>
+            <a
+              href="{{ ref.url }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-sm btn-outline-plantcare"
+            >
+              Kunjungi Sumber Jurnal <i class="bi bi-box-arrow-up-right ms-1"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
